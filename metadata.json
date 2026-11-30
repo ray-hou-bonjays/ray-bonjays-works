@@ -1,0 +1,6 @@
+{
+  "name": "VerveGate — 智慧驗票終端系統 (Smart Ticketing Kiosk)",
+  "description": "1920x1080 Full HD 觸控驗票終端系統互動概念原型，整合人員登入驗證、活動場次切換、連續掃碼核銷、特殊票資格查核、手動補登、紀錄明細與設備離線監控。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
