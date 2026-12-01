@@ -297,6 +297,9 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
                   <div className="text-[34px] font-extrabold leading-tight">
                     驗票失敗 · 請洽現場工作人員
                   </div>
+                  <div className="text-[20px] text-rose-100 mt-1">
+                    請持票券至人工服務台由現場人員協助確認
+                  </div>
                 </div>
               </div>
 
