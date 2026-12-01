@@ -36,22 +36,6 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
   onOpenManualModal,
   onResetScan,
 }) => {
-  const triggerNotFound = () => {
-    onScanTicket({
-      code: 'TF9999990000',
-      last4: '0000',
-      channel: 'TixFun',
-      ticketTypeZh: '查無此票號',
-      ticketTypeEn: 'Ticket Not Found',
-      seatZh: '-',
-      seatEn: '-',
-      sessionId: 'unknown',
-      sessionLabelZh: '查無場次',
-      sessionLabelEn: 'Unknown Session',
-      scenario: 'not-found',
-    });
-  };
-
   return (
     <div className="w-full h-full grid grid-cols-[1.618fr_1fr] gap-8 items-stretch">
       {/* LEFT GOLDEN RATIO (61.8%): 掃描區 + 手動輸入按鈕 + 測試結果觸發按鈕 */}
@@ -115,12 +99,12 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
             <span>手動輸入票號（開啟英數鍵盤）</span>
           </button>
 
-          {/* 6 Test Outcome Triggers -> Always Display Results in Right Panel */}
-          <div className="grid grid-cols-6 gap-3">
+          {/* 4 Test Outcome Triggers -> Always Display Results in Right Panel */}
+          <div className="grid grid-cols-4 gap-3">
             <button
               type="button"
               onClick={() => onScanTicket(SAMPLE_TICKETS[0])}
-              className="kiosk-touch-btn h-[64px] px-2.5 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-[17px] font-bold flex items-center justify-center gap-1.5 active:bg-emerald-100"
+              className="kiosk-touch-btn h-[64px] px-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-[18px] font-bold flex items-center justify-center gap-2 active:bg-emerald-100"
             >
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <span>驗票成功</span>
@@ -129,7 +113,7 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
             <button
               type="button"
               onClick={() => onScanTicket(SAMPLE_TICKETS[2])}
-              className="kiosk-touch-btn h-[64px] px-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-[17px] font-bold flex items-center justify-center gap-1.5 active:bg-amber-100"
+              className="kiosk-touch-btn h-[64px] px-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-[18px] font-bold flex items-center justify-center gap-2 active:bg-amber-100"
             >
               <CreditCard className="w-5 h-5 text-amber-600 shrink-0" />
               <span>優惠票查驗</span>
@@ -138,34 +122,16 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
             <button
               type="button"
               onClick={() => onScanTicket(SAMPLE_TICKETS[4])}
-              className="kiosk-touch-btn h-[64px] px-2.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-[17px] font-bold flex items-center justify-center gap-1.5 active:bg-rose-100"
+              className="kiosk-touch-btn h-[64px] px-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-[18px] font-bold flex items-center justify-center gap-2 active:bg-rose-100"
             >
               <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
-              <span>失敗:已使用</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onScanTicket(SAMPLE_TICKETS[5])}
-              className="kiosk-touch-btn h-[64px] px-2.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-[17px] font-bold flex items-center justify-center gap-1.5 active:bg-rose-100"
-            >
-              <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
-              <span>失敗:錯場次</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={triggerNotFound}
-              className="kiosk-touch-btn h-[64px] px-2.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-[17px] font-bold flex items-center justify-center gap-1.5 active:bg-rose-100"
-            >
-              <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
-              <span>失敗:查無票</span>
+              <span>驗票失敗</span>
             </button>
 
             <button
               type="button"
               onClick={() => onSimulateException('unrelated-qr')}
-              className="kiosk-touch-btn h-[64px] px-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-[17px] font-bold flex items-center justify-center gap-1.5 active:bg-amber-100"
+              className="kiosk-touch-btn h-[64px] px-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-[18px] font-bold flex items-center justify-center gap-2 active:bg-amber-100"
             >
               <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
               <span>異常:無關QR</span>
@@ -278,7 +244,7 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
                 <UserCheck className="w-14 h-14 shrink-0" />
                 <div>
                   <div className="text-[32px] font-extrabold leading-tight">
-                    優惠票種 · 請前往人工驗票
+                    優惠票種 · 請出示證件查核
                   </div>
                   <div className="text-[19px] text-amber-50 mt-1">
                     請攜帶有效證件至人工驗票通道辦理入場
@@ -321,7 +287,7 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
           </div>
         )}
 
-        {/* FAILED RESULT (SINGLE RE-SCAN BUTTON ONLY) */}
+        {/* UNIFIED FAILED RESULT (SINGLE PAGE + SINGLE RE-SCAN BUTTON) */}
         {outcome.state === 'failed' && (
           <div className="h-full flex flex-col justify-between">
             <div>
@@ -329,10 +295,7 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
                 <XCircle className="w-14 h-14 shrink-0" />
                 <div>
                   <div className="text-[34px] font-extrabold leading-tight">
-                    驗票失敗 · 拒絕入場
-                  </div>
-                  <div className="text-[20px] text-rose-100 mt-1">
-                    {outcome.reasonZh}
+                    驗票失敗 · 請洽現場工作人員
                   </div>
                 </div>
               </div>
@@ -348,30 +311,10 @@ export const ScannerModule: React.FC<ScannerModuleProps> = ({
                     ••••{outcome.ticket.last4}
                   </span>
                 </div>
-                {outcome.reasonCode === 'used' ? (
-                  <div className="py-4 flex items-center justify-between">
-                    <span className="text-rose-700">首次進場時間</span>
-                    <span className="font-mono-tabular font-bold text-slate-900">
-                      {outcome.ticket.firstScanTime || '18:32:10'} ·{' '}
-                      {outcome.ticket.firstScanGate || 'KIOSK-A2'}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="py-4 flex items-center justify-between">
-                    <span className="text-rose-700">票券所屬場次</span>
-                    <span className="font-bold text-slate-900">
-                      {outcome.ticket.sessionLabelZh}
-                    </span>
-                  </div>
-                )}
               </div>
 
               <p className="text-[20px] text-slate-600 leading-relaxed">
-                {outcome.reasonCode === 'used'
-                  ? '此 TixFun 票券已完成進場核銷，本自助閘門無法重複開啟。'
-                  : outcome.reasonCode === 'wrong-session'
-                  ? '本票券場次與目前開放進場場次不符，請依票面時間至對應場次入場。'
-                  : '查無此 TixFun 有效票券號碼，請確認票券後重新驗票。'}
+                本票券無法於自助機台完成驗票，請保留票券畫面並洽現場工作人員協助確認。
               </p>
             </div>
 
